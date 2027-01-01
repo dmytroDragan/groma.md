@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@cursor'
 created_date: '2027-01-01 22:33'
-updated_date: '2027-01-01 23:03'
+updated_date: '2027-01-01 23:07'
 labels: []
 dependencies: []
 modified_files:
@@ -70,3 +70,9 @@ Correction to the plan: a nested superproject's flows are checked on the map tha
 
 Remove: the test removes nothing, since a live relationship is refused by the existing rule. It checks that the command finds the stored row through the shared ID and refuses it, and that the file is unchanged. It passes on the pre-change HEAD too, so it is a regression guard.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented groma.project references to another project's external system (#id), which show one shared system on the combined map with relationships and flow steps from both projects. Edits from an outer map check each nested superproject's flows on its own map. Verified with test-bun/shared-external-systems.test.ts (8 tests) and test-bun/nested-superproject-writes.test.ts (4 tests), the issue 317 example with this CLI, and a web-equivalent edit via writes. Same 15 environment-only failures as the baseline; AC 7 not checked. PR: https://github.com/dmytroDragan/groma.md/pull/1 (branch cursor/feat-317-shared-external-systems-bab1).
+<!-- SECTION:FINAL_SUMMARY:END -->
