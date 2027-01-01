@@ -44,7 +44,7 @@ async function addInRepository(repositoryRoot: string, input: AddInput): Promise
       if (input.thing === 'relation') {
         return writeSuperprojectRelation(superCtx.tree, superCtx.openedRoot, 'add', {
           source: input.name, target: input.relation ?? '', description: input.description, technology: input.technology,
-        }, superCtx.current.flows)
+        })
       }
       return addSuperprojectFlow(superCtx.tree, superCtx.openedRoot.ownMap, superCtx.current.relationships, input.name, {
         overview: input.overview, steps: input.steps, description: input.description,
@@ -64,7 +64,7 @@ async function changeRelation(
   if (tree && projectKey == null) {
     const { superprojectStoringRow, flowsDependingOn } = await loadSuperprojectAuthoringContext(tree)
     const storing = await superprojectStoringRow(input)
-    return writeSuperprojectRelation(tree, storing, action, input, flowsDependingOn({ superproject: storing.key }))
+    return writeSuperprojectRelation(tree, storing, action, input, await flowsDependingOn({ superproject: storing.key }))
   }
 
   let owner = root
@@ -75,8 +75,9 @@ async function changeRelation(
   }
   return GromaFileSystem.open(owner).withAccess(async () => {
     const context = tree === undefined ? undefined : await loadSuperprojectAuthoringContext(tree)
-    const parentFlows = context?.flowsDependingOn({ project: projectKey ?? 'root' }) ?? []
-    return action === 'edit' ? editRelation(owner, input, parentFlows) : removeRelation(owner, input, parentFlows)
+    const key = projectKey ?? 'root'
+    const parentChecks = { key, checks: await context?.flowsDependingOn({ project: key }) ?? [] }
+    return action === 'edit' ? editRelation(owner, input, parentChecks) : removeRelation(owner, input, parentChecks)
   })
 }
 

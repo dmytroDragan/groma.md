@@ -33,6 +33,11 @@ export function sliceQualifiedFile(sliceKey: string, file: string): string {
   return sliceKey === 'root' ? file : `${sliceKey}/${file}`
 }
 
+/** The ID a map draws for `id`: the shared system that a shared reference puts in its place, else `id` itself. */
+export function shownId(replacedBy: ReadonlyMap<string, string>, id: string): string {
+  return replacedBy.get(id) ?? id
+}
+
 export function splitSupergraphId(id: string): { projectKey?: string; localId: string } {
   const index = id.indexOf(SUPERGRAPH_SEPARATOR)
   if (index === -1) return { localId: id }
